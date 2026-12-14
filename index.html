@@ -295,7 +295,8 @@ body[data-tone="saffron"] .where { color: rgba(29,29,31,.72); }
 .vs .soft { background: #fff; color: var(--ink); }
 .vs .soft .label { color: var(--madder); }
 .monos { aspect-ratio: 1.1; border-radius: 12px; background-color: #6b4a2b; background-image: repeating-linear-gradient(45deg, transparent 0 22px, rgba(0,0,0,.18) 22px 44px); display: grid; grid-template-columns: repeat(4, 1fr); place-items: center; font: 700 clamp(14px,1.4vw,26px)/1 var(--f-body); color: #e7c98a; letter-spacing: .1em; overflow: hidden; transition: filter 1s var(--ease), opacity 1s; }
-.monos span { transform: rotate(-12deg); }
+.monos span { transform: rotate(-12deg); width: 72%; display: block; }
+.monos svg { display: block; width: 100%; height: auto; }
 .vs .loud.gone .monos { filter: grayscale(1) blur(1px); opacity: .35; }
 .strike { position: absolute; left: 6%; right: 6%; top: 50%; height: 4px; background: #ff6b5b; transform: scaleX(0) rotate(-14deg); transform-origin: left; transition: transform .7s var(--ease); }
 .vs .loud.gone .strike { transform: scaleX(1) rotate(-14deg); }
@@ -717,7 +718,9 @@ figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .swatch .under span { font-weight: 400; }
 
 /* ---------- FAMILY: photo + story card ---------- */
-.ph-family { position: relative; width: min(100%, 520px); aspect-ratio: 4/3; border-radius: 22px; overflow: hidden; box-shadow: var(--sh-photo); }
+/* The photo is portrait (6:7): keep its shape so the artisans' faces are never cropped, sized to fit the screen height. */
+.ph-family { position: relative; width: min(100%, 440px, max(260px, calc((100vh - 300px) * 6 / 7))); aspect-ratio: 6/7; border-radius: 22px; overflow: hidden; box-shadow: var(--sh-photo); }
+.ph-family img { object-position: 50% 15%; }
 .ph-family .cap { position: absolute; right: 14px; bottom: 12px; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
 #family .story { margin-top: -70px; width: min(92%, 480px); border-top: 0; border-left: 5px solid #1d1d1f; z-index: 1; }
 
@@ -986,7 +989,7 @@ figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
       <div class="side soft" data-step="2">
         <span class="label">Reverse status symbol</span>
         <div class="collar"><svg id="mark" viewBox="0 0 300 150" role="img" aria-label="Inside label hand-stitched with the maker's name"></svg></div>
-        <div class="namefield"><label for="makerName">Maker’s first name</label><input id="makerName" type="text" maxlength="14" value="her name" autocomplete="off"></div>
+        <div class="namefield"><label for="makerName">Maker’s first name</label><input id="makerName" type="text" maxlength="14" value="Jasuben" autocomplete="off"></div>
         <p style="font-size:.85em;color:rgba(29,29,31,.7)">Says: “I know who made this.”</p>
       </div>
     </div>
@@ -1324,12 +1327,13 @@ var IMG = {"036": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBg
 var TEAM = {
   1: { name: 'Dhruv Jain', role: 'Material and non-material culture' },
   2: { name: 'Dhriti Gupta', role: 'Multiculturalism' },
-  3: { name: '', role: 'Pop culture' },
+  3: { name: 'Drashti', role: 'Pop culture' },
   4: { name: 'Dhairiya Bhora', role: 'Family as a cultural root' },
   5: { name: 'Divyansh Jain', role: 'Reverse status symbols' },
-  6: { name: '', role: 'Glocalization' },
-  7: { name: '', role: 'Impression management' },
-  8: { name: 'Daiwik', role: 'Symbolism' }
+  6: { name: 'Ananya', role: 'Glocalization' },
+  7: { name: 'Eshika', role: 'Impression management' },
+  8: { name: 'Daiwik', role: 'Symbolism' },
+  9: { name: 'Ansh', role: 'Global citizenship' }
 };
 var DEFAULT_SHARE = 'https://dhruv8091.github.io/okhai-world-cultures/';
 var BUDGET = 600; // seconds: 10 minutes, Q&A after
@@ -1344,10 +1348,10 @@ var CUES = {
   family: ['One thread through three generations.', 'UNESCO: craft skills are cultural heritage.', '“Stitched with Stories”: videos and cards, always with permission.', 'Builds trust and inspires young artisans.'],
   reverse: ['Status symbol vs reverse status symbol.', 'Ask someone in the room for a first name. Type it: it gets stitched.', 'Maker’s mark inside every piece.', 'Risk: price fairly, or it becomes a privilege.'],
   multi: ['Tap the pins: Rabari, Ajrakh, indigo block, ikat, Madhubani, Kashidakari.', 'Next click fills the rest of the collection.', '“Many Cultures, One Collection”, QR per craft.', 'Represent correctly, credit, pay fairly.'],
-  act3: ['Hand over to the pop culture presenter.'],
+  act3: ['Hand over to Drashti.'],
   pop: ['Switch looks: campus, casual, festive.', 'The blouse that doubles as a crop top already exists at Okhai.', '“Artisan to Outfit” Reels + styling challenge.', 'The artisan stays in every frame.'],
   glocal: ['Tap markets: India → UK → UAE → Scandinavia.', 'The process stays, the product and colours change.', 'Their calendar: festive peak from Ganesh Chaturthi to Diwali.', 'UK and UAE capsules → year-round income.'],
-  impress: ['Ask the room: occasion? colour? budget? fabric?', 'Click their answers live.', 'Benefits: fewer drop-offs, bigger baskets, demand data.'],
+  impress: ['Ask the room: occasion? colour? budget? fabric?', 'Click their answers live.', 'Benefits: fewer drop-offs, bigger baskets, demand data.', 'Then Ansh, on this slide: global citizenship, fairness abroad (0:30).'],
   act4: ['Whole group back on stage.'],
   deep: ['Problem: the value is invisible online.', 'Box opens. Card: “Place your mobile here to reveal a secret.”', 'Press S: the room scans with their own phones.', 'Unbox → tap → meet her → value → return. 90% · 50%+.'],
   plan: ['Short: on every product. Medium: in every feed. Long: new markets.', 'Consent, credit, fair pay.', 'Last line together, then questions.'],
@@ -1439,7 +1443,11 @@ function countUp(el) {
 /* =========================================================
    REVERSE STATUS: logo wall + stitched maker's mark
    ========================================================= */
-(function () { var m = $('.monos'), h = ''; for (var i = 0; i < 16; i++) h += '<span>LOGO</span>'; m.innerHTML = h; })();
+(function () {
+  // A made-up flashy "big brand" logo (crown + LUXE wordmark), repeated like a monogram print.
+  var logo = '<svg viewBox="0 0 60 46" aria-hidden="true"><path d="M10 24 L14 8 L23 17 L30 4 L37 17 L46 8 L50 24 Z" fill="currentColor"/><circle cx="14" cy="7" r="2.4" fill="currentColor"/><circle cx="30" cy="3" r="2.4" fill="currentColor"/><circle cx="46" cy="7" r="2.4" fill="currentColor"/><rect x="10" y="26" width="40" height="3" fill="currentColor"/><text x="30" y="43" text-anchor="middle" font-family="Assistant, sans-serif" font-weight="800" font-size="12" letter-spacing="2.5" fill="currentColor">LUXE</text></svg>';
+  var m = $('.monos'), h = ''; for (var i = 0; i < 16; i++) h += '<span>' + logo + '</span>'; m.innerHTML = h;
+})();
 var Mark = (function () {
   var svg = $('#mark');
   svg.innerHTML = '<defs><clipPath id="markClip"><rect id="markRect" x="0" y="0" width="0" height="150"/></clipPath></defs>' +
